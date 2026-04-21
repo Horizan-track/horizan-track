@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Package Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <div class="max-w-3xl mx-auto py-12 px-4">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Track Your Shipment</h1>
+            <p class="text-gray-600">Support for <span class="font-bold text-blue-600">UPS, FedEx, and DHL</span></p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-grow">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tracking Number</label>
+                    <input type="text" id="trackingInput" placeholder="Enter ID (e.g. 1Z999...)" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+                </div>
+                <div class="w-full md:w-48">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Carrier</label>
+                    <select id="carrierSelect" class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white outline-none">
+                        <option value="auto">Auto-Detect</option>
+                        <option value="ups">UPS</option>
+                        <option value="fedex">FedEx</option>
+                        <option value="dhl">DHL</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="trackPackage()" class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-200 ease-in-out transform active:scale-95">
+                Track Package
+            </button>
+        </div>
+
+        <div id="resultArea" class="hidden space-y-6">
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800" id="statusText">In Transit</h3>
+                    <span class="text-sm text-gray-500" id="lastUpdated">Updated 2 mins ago</span>
+                </div>
+                
+                <div class="relative pt-1">
+                    <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-gray-200">
+                        <div style="width:65%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-green-500"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-sm mt-4">
+                    <div>
+                        <p class="text-gray-500">Estimated Delivery:</p>
+                        <p class="font-semibold" id="deliveryDate">Oct 24, 2026</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">Current Location:</p>
+                        <p class="font-semibold" id="location">Dubai, UAE</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorAlert" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4">
+            <span class="block sm:inline">Tracking number not found. Please check and try again.</span>
+        </div>
+    </div>
+
+    <script>
+        function trackPackage() {
+            const trackingNum = document.getElementById('trackingInput').value;
+            const carrier = document.getElementById('carrierSelect').value;
+            const resultArea = document.getElementById('resultArea');
+            const errorAlert = document.getElementById('errorAlert');
+
+            if (!trackingNum) {
+                alert("Please enter a tracking number!");
+                return;
+            }
+
+            // Simulate a loading state
+            console.log(`Tracking ${trackingNum} via ${carrier}...`);
+            
+            // NOTE: Here is where you would call your API (EasyPost/Shippo)
+            // Example: fetch('/api/track?num=' + trackingNum)...
+
+            // For demonstration, we will just show the result area
+            errorAlert.classList.add('hidden');
+            resultArea.classList.remove('hidden');
+            
+            // Smooth scroll to result
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
